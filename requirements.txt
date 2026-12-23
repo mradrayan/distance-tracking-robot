@@ -1,0 +1,8 @@
+# On the Raspberry Pi
+RPi.GPIO
+gpiozero
+RPLCD
+smbus2
+# Optional, for the simulation plot and tests
+matplotlib
+pytest
