@@ -68,10 +68,11 @@ Alongside the robot, I simulated 5 analog circuits in KiCAD, including an analog
 
 ## Photos
 
-| | |
-|---|---|
-| ![Front view](media/robot-front.jpg) | ![Side view](media/robot-side.jpg) |
-| ![Top view](media/robot-top.jpg) | ![Angled view](media/robot-angle.jpg) |
+![The robot from a 45-degree angle](media/robot-angle.jpg)
+
+| | | |
+|---|---|---|
+| ![Front view](media/robot-front.jpg) | ![Side view](media/robot-side.jpg) | ![Top view](media/robot-top.jpg) |
 
 [Video: live distance readout on the LCD](media/distance-readout-demo.mp4) (10 s)
 
