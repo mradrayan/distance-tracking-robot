@@ -1,4 +1,4 @@
-# Autonomous Target-Following Robot
+# Autonomous Collision-Avoidance Robot
 
 A Raspberry Pi robot that follows a moving target and backs away to avoid collisions, holding a set distance from it with closed-loop feedback control. Built and tested in the lab for ECOR 1032 (Circuits and Mechatronics) at Carleton University, Fall 2026.
 
