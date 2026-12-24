@@ -61,18 +61,33 @@ def main():
         print("Install matplotlib to save the plot.")
         return
 
-    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
+    labels = {
+        "Bang-bang": "Bang-bang (full speed, no tolerance)",
+        "Dead-band": "Dead-band (\u00b13 cm tolerance)",
+        "PD": "PD (Kp = 2.5, Kd = 0.6)",
+    }
+    plt.rcParams["svg.fonttype"] = "none"
+    fig, ax = plt.subplots(figsize=(9, 4.8), dpi=150)
     for name, (times, distances) in results.items():
-        ax.plot(times, distances, label=name, linewidth=1.8)
-    ax.axhline(SETPOINT_CM, color="gray", linestyle="--", linewidth=1, label="Setpoint")
+        ax.plot(times, distances, label=labels[name], linewidth=2)
+    ax.axhline(SETPOINT_CM, color="gray", linestyle="--", linewidth=1,
+               label=f"Setpoint ({SETPOINT_CM:.0f} cm)")
     ax.set_xlabel("Time (s)")
-    ax.set_ylabel("Distance to object (cm)")
-    ax.set_title("Simulated response: holding 20 cm from an object")
-    ax.legend(frameon=False)
+    ax.set_ylabel("Distance from robot to target (cm)")
+    fig.suptitle("Simulated Robot Response: Bang-Bang vs. Dead-Band vs. PD Control",
+                 fontsize=13, fontweight="bold", x=0.06, ha="left")
+    ax.set_title(f"Robot starts {START_CM:.0f} cm from the target and drives to hold "
+                 f"{SETPOINT_CM:.0f} cm. Model includes {MOTOR_LAG_S:.2f} s motor lag "
+                 f"and {SENSOR_DELAY_STEPS * DT:.1f} s sensor delay.",
+                 fontsize=9, color="dimgray", loc="left")
+    ax.set_xlim(0, DURATION)
+    ax.grid(alpha=0.25)
+    ax.legend(frameon=False, fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig("controller-comparison.png")
-    print("Saved controller-comparison.png")
+    fig.savefig("controller-comparison.svg")
+    print("Saved controller-comparison.png and controller-comparison.svg")
 
 
 if __name__ == "__main__":
