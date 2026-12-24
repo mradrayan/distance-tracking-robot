@@ -1,6 +1,6 @@
-# Distance-Tracking Robot
+# Autonomous Target-Following Robot
 
-A Raspberry Pi robot that measures how far away an object is and drives its wheels to hold a set distance from it, using closed-loop feedback control. Built and tested in the lab for ECOR 1032 (Circuits and Mechatronics) at Carleton University, Fall 2026.
+A Raspberry Pi robot that follows a moving target and backs away to avoid collisions, holding a set distance from it with closed-loop feedback control. Built and tested in the lab for ECOR 1032 (Circuits and Mechatronics) at Carleton University, Fall 2026.
 
 ![The robot tracking a moving target with PD control](media/pd-tracking.gif)
 
@@ -16,7 +16,7 @@ An ultrasonic sensor measures the distance to an object up to 2 m away. Twenty t
 | Dead-band | Like bang-bang, but stays still inside a ±3 cm zone around the setpoint | No oscillation, but can rest anywhere inside the zone |
 | PD (proportional-derivative) | Speed grows with the error, and the derivative term brakes as the error shrinks | Smooth approach with no overshoot |
 
-![Simulated comparison of the three controllers](media/controller-comparison.png)
+![Simulated robot response comparing bang-bang, dead-band and PD control](media/controller-comparison.svg)
 
 *Output of `simulate.py`, which models motor lag and sensor delay. Bang-bang keeps swinging about 6 cm around the setpoint, dead-band stops 2 cm off, and PD settles within 0.3 cm with no overshoot.*
 
