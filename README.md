@@ -64,7 +64,7 @@ The robot also carries a servo, a stepper motor and a rotary encoder, which were
 
 ## Circuit simulation
 
-Alongside the robot, I simulated 5 analog circuits in KiCAD, including an analog PID controller and a second-order Sallen-Key low-pass filter.
+Alongside the robot, I simulated 5 analog circuits in KiCad, including an analog PID controller and a second-order Sallen-Key low-pass filter.
 
 ## Photos
 
@@ -83,4 +83,4 @@ Alongside the robot, I simulated 5 analog circuits in KiCAD, including an analog
 
 ## Skills
 
-Python, Raspberry Pi, GPIO, PWM, I2C, feedback control (bang-bang, dead-band, PD), sensor and motor interfacing, simulation, unit testing, KiCAD
+Python, Raspberry Pi, GPIO, PWM, I2C, feedback control (bang-bang, dead-band, PD), sensor and motor interfacing, simulation, unit testing, KiCad
